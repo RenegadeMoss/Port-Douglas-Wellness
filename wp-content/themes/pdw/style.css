@@ -1,0 +1,36 @@
+/*
+Theme Name: Port Douglas Wellness
+Theme URI: https://portdouglaswellness.com.au
+Author: Port Douglas Wellness
+Description: Clean, minimal block theme for Port Douglas Wellness: warm stone ground, charcoal ink, light humanist headings, hairline rules and outlined buttons. Styles The Events Calendar to match.
+Requires at least: 6.6
+Tested up to: 6.7
+Requires PHP: 8.0
+Version: 0.1.0
+License: GPL-2.0-or-later
+Text Domain: pdw
+*/
+
+/* Hairline rule that sits above page titles */
+.pdw-rule{width:min(320px,50%);height:1px;background:var(--wp--preset--color--ink);border:0;margin:0 0 28px}
+/* Outlined square buttons, filled on hover */
+.wp-element-button,.wp-block-button__link{transition:background .15s,color .15s}
+.wp-block-button.is-style-outline>.wp-block-button__link:hover,.wp-element-button:hover{background:var(--wp--preset--color--ink);color:var(--wp--preset--color--stone)}
+/* Header logo size */
+.pdw-logo img{height:64px;width:auto}
+@media(max-width:600px){.pdw-logo img{height:48px}}
+/* Navigation current item underline */
+.wp-block-navigation .current-menu-item>a{border-bottom:1px solid currentColor}
+/* Cards used for listings and tiers */
+.pdw-card{background:var(--wp--preset--color--paper)}
+.pdw-card.is-highlight{outline:1px solid var(--wp--preset--color--ink)}
+/* Freshness label */
+.pdw-fresh{font-size:13px;color:var(--wp--preset--color--mute)}
+.pdw-fresh::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#6f8f6a;margin-right:6px;vertical-align:1px}
+.pdw-fresh.is-stale::before{background:#b9893a}
+
+/* ---- The Events Calendar: bring its views into the theme's look ---- */
+.tribe-common{--tec-color-background:transparent;--tec-color-text-primary:var(--wp--preset--color--ink);--tec-color-text-secondary:var(--wp--preset--color--mute);--tec-color-accent-primary:var(--wp--preset--color--ink);--tec-color-border-default:var(--wp--preset--color--line);--tec-font-family-sans-serif:var(--wp--preset--font-family--body);--tec-border-radius-default:0}
+.tribe-common .tribe-common-h1,.tribe-common .tribe-common-h2,.tribe-common .tribe-common-h3,.tribe-common .tribe-common-h4,.tribe-events .tribe-events-calendar-list__event-title{font-family:var(--wp--preset--font-family--heading);font-weight:300}
+.tribe-common .tribe-common-c-btn,.tribe-common a.tribe-common-c-btn{background:transparent;color:var(--wp--preset--color--ink);border:1px solid var(--wp--preset--color--ink);border-radius:0}
+.tribe-common .tribe-common-c-btn:hover{background:var(--wp--preset--color--ink);color:var(--wp--preset--color--stone)}
