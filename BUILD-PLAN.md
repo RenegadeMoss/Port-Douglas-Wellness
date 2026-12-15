@@ -16,7 +16,7 @@ Keep the moving parts few, so one person can run it in a couple of hours a week.
 
 | # | Step | Who | When |
 |---|------|-----|------|
-| 1 | Register the domain; sign up for hosting with Sydney servers; install WordPress | Jayne | Dec |
+| 1 | Register the domain (done: portdouglaswellness.com.au); sign up for VentraIP WordPress hosting (Sydney); install WordPress | Jayne | Dec |
 | 2 | Upload and activate the `pdw` theme (`pdw-theme.zip`) | Jayne, with steps from Claude | Dec |
 | 3 | Install The Events Calendar and the Pro, Event Aggregator and Community add-ons | Jayne (purchase), Claude (settings) | Jan wk 1 |
 | 4 | Custom plugin `pdw-core`: practitioner fields, Featured placement, freshness labels, "Report a change" form | Claude | Jan wk 1–2 |
