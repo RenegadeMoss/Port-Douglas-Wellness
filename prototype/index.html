@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port Douglas Wellness prototype</title>
+<meta name="claude:search" content="A clickable prototype of a local wellness directory and what's on guide. Visitors browse today's and this week's yoga, pilates, meditation, massage and retreat sessions by town, style and time, open a practitioner listing and click through to book. Includes a pricing page for practitioners and a guest feed preview for accommodation. Similar to a class timetable app or local events guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dcdad5;--panel:#e6e4df;--card:#f2f0ec;--ink:#262626;--mute:#66625c;--line:#b9b5ad;--ok:#6f8f6a;--warn:#b9893a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alegreya Sans",Jost,sans-serif;font-weight:300;line-height:1.15;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(32px,5vw,54px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px;font-weight:400}
+b,strong{font-weight:500}
+a{color:inherit}
+.band{padding-block:clamp(28px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.note{font-size:13px;color:var(--mute)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rule{width:min(320px,50%);height:1px;background:var(--ink);margin-bottom:28px}
+.lead{max-width:58ch;margin:14px 0 0;color:var(--mute);font-size:17px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid transparent}
+header .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{margin-right:auto;display:block;line-height:0}
+.logo img{height:64px;width:auto}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:10px 14px;font-size:16px;min-height:44px;display:flex;align-items:center;border-bottom:1px solid transparent}
+nav a[aria-current=page]{border-bottom-color:var(--ink)}
+.banner{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:6px 16px;letter-spacing:.02em}
+.hero{padding-bottom:8px}
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 6px}
+.days button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:transparent;padding:10px 16px;min-width:84px;min-height:60px;text-align:left;line-height:1.25}
+.days button b{display:block;font-family:"Alegreya Sans",sans-serif;font-weight:400;font-size:18px}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+.filters label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+select,input[type=search],.form input,.form select{min-height:44px;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 4px;background:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;padding:8px 16px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;border-top:1px solid var(--line)}
+.slot{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:18px 4px}
+.time{font-family:"Alegreya Sans",sans-serif;font-size:24px;font-weight:300;line-height:1.1}
+.time small{display:block;font:300 13px Jost,sans-serif;color:var(--mute)}
+.slot h3{font-size:21px}
+.meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 14px}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);padding:0 8px;margin-right:6px}
+.feat{border-color:var(--ink)}
+.fresh{font-size:13px;color:var(--mute)}
+.fresh.ok::before,.fresh.old::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.fresh.old::before{background:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:400;text-decoration:none;white-space:nowrap;letter-spacing:.03em}
+.btn:hover,.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:var(--line)}
+.linkbtn{background:none;border:0;padding:0;text-align:left;font:inherit;font-family:"Alegreya Sans",sans-serif;font-size:21px;font-weight:400;cursor:pointer}
+.linkbtn:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.empty{padding:32px;text-align:center;border-bottom:1px solid var(--line);color:var(--mute)}
+@media(max-width:560px){.slot{grid-template-columns:64px minmax(0,1fr)}.slot .act{grid-column:1/-1;display:flex!important;justify-content:space-between;align-items:center}.logo img{height:48px}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{background:var(--card);padding:22px;display:grid;gap:10px;align-content:start}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:"Alegreya Sans",sans-serif;font-size:19px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+dialog{border:0;padding:0;max-width:min(580px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(38,38,38,.45)}
+.dhead{padding:24px 24px 0;display:flex;gap:16px;align-items:center}
+.dbody{padding:20px 24px 26px;display:grid;gap:16px}
+.close{margin-left:auto;background:transparent;border:1px solid var(--line);width:44px;height:44px;font-size:20px;flex:none}
+.tiers{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tier{background:var(--card);padding:26px;display:grid;gap:12px;align-content:start;border:1px solid transparent}
+.tier.hi{border-color:var(--ink)}
+.price{font-family:"Alegreya Sans",sans-serif;font-size:42px;font-weight:300;line-height:1}
+.price small{font:300 15px Jost,sans-serif;color:var(--mute)}
+.tier ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.offer{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:26px 0;display:grid;gap:8px}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.steps div{border-top:1px solid var(--ink);padding-top:14px}
+.steps b{display:block;font-family:"Alegreya Sans",sans-serif;font-weight:400;font-size:21px;margin-bottom:4px}
+.form{display:grid;gap:16px;max-width:520px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.form input,.form select{width:100%}
+.ok-msg{background:var(--panel);padding:14px 16px;font-size:15px}
+.two{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.phone{border:10px solid #262626;border-radius:34px;max-width:330px;margin-inline:auto;overflow:hidden;background:var(--card)}
+.phone .ph{padding:16px 16px 8px;border-bottom:1px solid var(--line)}
+.phone ul{list-style:none;margin:0;padding:8px 16px 16px;display:grid;gap:10px;font-size:14px}
+.phone li{border-bottom:1px solid var(--line);padding-bottom:10px}
+.qr{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;background:#fff;padding:18px;max-width:380px}
+.pagehead{padding-bottom:0}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:var(--mute);align-items:center}
+footer img{height:56px;width:auto}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">Prototype with sample practitioners and times. Nothing here is a real booking.</div>
+<header><div class="wrap">
+  <a class="logo" href="#whats-on"><img src="logo.png" alt="Port Douglas Wellness"></a>
+  <nav aria-label="Main">
+    <a href="#whats-on">What's on</a>
+    <a href="#directory">Directory</a>
+    <a href="#list-your-business">List your business</a>
+    <a href="#for-stays">For accommodation</a>
+  </nav>
+</div></header>
+
+<main>
+<section id="v-whats-on">
+  <div class="band hero">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h1>What's on in wellness</h1>
+      <p class="lead">Yoga, pilates, meditation, massage and retreats across the Douglas Shire, from Port Douglas to the Daintree. Pick a day, then book directly with the practitioner.</p>
+      <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+    </div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="filters">
+      <div class="chips" id="styles" role="group" aria-label="Style"></div>
+    </div>
+    <div class="filters">
+      <label for="town">Town<select id="town"></select></label>
+      <label for="tod">Time of day<select id="tod"><option value="">Any time</option><option value="am">Morning</option><option value="mid">Middle of day</option><option value="pm">Evening</option></select></label>
+      <label for="lvl">Level<select id="lvl"><option value="">Any level</option><option>Beginner friendly</option><option>All levels</option><option>Experienced</option></select></label>
+    </div>
+    <p class="note" id="count"></p>
+    <div class="list" id="slots"></div>
+  </div></div>
+</section>
+
+<section id="v-directory" hidden>
+  <div class="band pagehead"><div class="wrap"><div class="rule"></div>
+    <h1>Practitioners and places</h1>
+    <p class="lead">Every studio, therapist, spa and retreat in the Shire, with their timetable and a direct booking link.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="filters">
+      <label for="q" style="flex:1 1 260px">Search<input type="search" id="q" placeholder="Name, style or town"></label>
+      <label for="dcat">Category<select id="dcat"></select></label>
+    </div>
+    <div class="grid" id="dir"></div>
+  </div></div>
+</section>
+
+<section id="v-list-your-business" hidden>
+  <div class="band pagehead"><div class="wrap"><div class="rule"></div>
+    <h1>Fill your classes, without the Facebook scramble</h1>
+    <p class="lead">One live timetable for wellness in the Douglas Shire, seen by locals and the visitors staying in town. People book with you directly, so there's no commission, ever.</p>
+  </div></div>
+  <div class="band"><div class="wrap" style="display:grid;gap:28px">
+    <div class="offer">
+      <h2>Founding offer: Featured for $25 for three months</h2>
+      <p style="margin:0">For the first 30 businesses that join before launch. After that, keep Featured at $24 a month for 12 months, or drop back to the free listing any time.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier"><h3>Basic</h3><div class="price">Free</div>
+        <ul><li>Your listing with contact, website, socials and booking link</li><li>Unlimited classes and events on the calendar</li><li>Automatic timetable updates from your booking system</li></ul></div>
+      <div class="tier hi"><h3>Featured</h3><div class="price">$29 <small>a month, or $290 a year</small></div>
+        <ul><li>Everything in Basic</li><li>Photos, logo and full description</li><li>Featured badge and top placement in your category</li><li>Monthly stats: views and booking clicks</li><li>Retreats and workshops highlighted</li></ul></div>
+      <div class="tier"><h3>Partner</h3><div class="price">$79 <small>a month, or $790 a year</small></div>
+        <ul><li>Everything in Featured</li><li>A newsletter feature each month</li><li>Two social posts a month</li><li>A Journal story each year</li><li>Homepage rotation</li></ul></div>
+    </div>
+    <p class="note">Prices include GST.</p>
+    <div>
+      <h2 style="margin-bottom:14px">Staying up to date takes seconds</h2>
+      <div class="steps">
+        <div><b>Connect once</b>Use Mindbody, Playsport, TryBooking or Google Calendar? Your timetable flows in automatically.</div>
+        <div><b>Or set it and forget it</b>Enter regular classes once as a weekly time. Only change what's different.</div>
+        <div><b>One tap on Mondays</b>We send your week. Tap "Still correct" or tell us what changed.</div>
+        <div><b>Send us your flyer</b>Posting on Facebook anyway? Forward it and we'll add it for you.</div>
+      </div>
+    </div>
+    <div class="two">
+      <div style="display:grid;gap:10px">
+        <h2>Register your interest</h2>
+        <p style="margin:0">Leave your details and Jayne will be in touch before launch to set up your listing.</p>
+      </div>
+      <form class="form" id="join">
+        <label for="jname">Business or practitioner name<input id="jname" required></label>
+        <label for="jstyle">What do you offer?<input id="jstyle" placeholder="For example yin yoga, remedial massage"></label>
+        <label for="jtown">Town<select id="jtown"><option>Port Douglas</option><option>Craiglie</option><option>Mossman</option><option>Wonga Beach</option><option>Daintree</option><option>Cape Tribulation</option></select></label>
+        <label for="jsys">How do people book you now?<select id="jsys"><option>Phone or message</option><option>Mindbody</option><option>Playsport</option><option>TryBooking</option><option>Fresha</option><option>Google Calendar</option><option>Other</option></select></label>
+        <label for="jtier">Interested in<select id="jtier"><option>Basic (free)</option><option>Founding Featured offer</option><option>Partner</option></select></label>
+        <button class="btn solid" type="submit">Register interest</button>
+        <div class="ok-msg" id="joined" hidden>Thanks. In the real site this goes to Jayne. In this prototype, nothing is sent.</div>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<section id="v-for-stays" hidden>
+  <div class="band pagehead"><div class="wrap"><div class="rule"></div>
+    <h1>Give your guests the best of local wellness</h1>
+    <p class="lead">A "Wellness this week near you" guide for your website, guest app, rooms and lobby. It updates itself every day, so your team never has to.</p>
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div style="display:grid;gap:18px">
+      <div class="tiers">
+        <div class="tier"><h3>Guest feed</h3><div class="price">$49 <small>a month</small></div><p style="margin:0">A live widget for your website or guest app, filtered to your area.</p></div>
+        <div class="tier hi"><h3>Lobby kit</h3><div class="price">$99 <small>a month</small></div><p style="margin:0">The feed, plus QR cards for rooms and a version for your lobby screen.</p></div>
+      </div>
+      <div class="qr">
+        <svg viewBox="0 0 21 21" width="96" height="96" aria-label="Sample QR code" shape-rendering="crispEdges" id="qrsvg"></svg>
+        <div><b style="font-family:'Alegreya Sans',sans-serif;font-weight:400;font-size:20px">Wellness this week</b><br><span style="font-size:14px">Scan for yoga, massage and spa near your stay, updated daily.</span></div>
+      </div>
+      <p class="note">Sample room card. The QR pattern is decorative.</p>
+    </div>
+    <div class="phone" aria-label="Guest app preview">
+      <div class="ph"><b style="font-family:'Alegreya Sans',sans-serif;font-weight:400;font-size:19px">Tomorrow near your stay</b><br><span class="note">Port Douglas</span></div>
+      <ul id="mini"></ul>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<dialog id="detail" aria-labelledby="dname"></dialog>
+
+<footer class="band"><div class="wrap">
+  <img src="logo.png" alt="Port Douglas Wellness"><span>Wellness across the Douglas Shire, from Port Douglas to the Daintree.</span>
+  <span>A directory, not a health provider. Check with your practitioner before starting anything new.</span>
+</div></footer>
+
+<script>
+{
+const P=[
+ {id:'sf',name:'Saltwater Flow Yoga',cat:'Yoga',town:'Port Douglas',place:'Four Mile Beach, south end',feat:true,col:'#0e7a6f',fresh:1,sys:'Playsport',about:'Sunrise vinyasa and slow evening yin on the sand and in a small studio off Macrossan Street. All levels welcome; mats provided.'},
+ {id:'rp',name:'Reef & Reformer Pilates',cat:'Pilates',town:'Craiglie',place:'Craiglie studio',feat:true,col:'#d0573c',fresh:2,sys:'Mindbody',about:'Reformer and mat pilates in small groups of up to eight, with beginner courses each month.'},
+ {id:'cs',name:'Canopy Sound & Stillness',cat:'Meditation',town:'Mossman',place:'Mossman Gorge Road',feat:false,col:'#5b6f2e',fresh:4,sys:'Weekly check-in',about:'Guided meditation, breathwork and sound baths under the rainforest canopy.'},
+ {id:'ty',name:'Tidewater Yin with Leah',cat:'Yoga',town:'Port Douglas',place:'Community hall',feat:false,col:'#2b6c99',fresh:6,sys:'Weekly check-in',about:'Gentle yin and restorative yoga for stiff bodies and busy minds.'},
+ {id:'mh',name:'Mossman Hatha Group',cat:'Yoga',town:'Mossman',place:'Town hall',feat:false,col:'#7a4fa3',fresh:3,sys:'Weekly check-in',about:'A friendly local hatha group for all ages, running for many years.'},
+ {id:'dr',name:'Daintree Ridge Retreat',cat:'Retreat',town:'Daintree',place:'Daintree rainforest lodge',feat:true,col:'#1f5c3a',fresh:1,sys:'Own website',about:'Weekend and five-day yoga and nature retreats deep in the Daintree.'},
+ {id:'kt',name:'Kai Tide Massage',cat:'Massage',town:'Port Douglas',place:'Port Village',feat:false,col:'#a8662b',fresh:12,sys:'Fresha',about:'Remedial, relaxation and Thai massage, with walk-in times most afternoons.'},
+ {id:'lb',name:'Lagoon Breathwork',cat:'Breathwork',town:'Wonga Beach',place:'Wonga Beach foreshore',feat:false,col:'#246b7d',fresh:35,sys:'Facebook (added by us)',about:'Sunset breathwork and cold plunge sessions by the beach.'},
+ {id:'cc',name:'Coconut Grove Day Spa',cat:'Spa',town:'Port Douglas',place:'Resort precinct',feat:true,col:'#b0476a',fresh:1,sys:'Fresha',about:'Day spa treatments, facials and couples massage. Bookings recommended in peak season.'},
+ {id:'tc',name:'Riverbank Tai Chi',cat:'Tai chi',town:'Port Douglas',place:'Rex Smeal Park',feat:false,col:'#56606b',fresh:5,sys:'Weekly check-in',about:'Free-flowing outdoor tai chi, gold coin donation.'}
+];
+// weekly rules: day 0=Sun..6=Sat
+const R=[
+ ['sf','Sunrise vinyasa',[1,2,3,4,5,6],'06:00',60,'$25','All levels'],
+ ['sf','Slow yin',[2,4],'17:30',75,'$25','Beginner friendly'],
+ ['rp','Reformer foundations',[1,3,5],'07:00',50,'$35','Beginner friendly'],
+ ['rp','Reformer flow',[2,4,6],'08:15',50,'$35','Experienced'],
+ ['rp','Mat pilates',[1,3],'17:45',45,'$22','All levels'],
+ ['cs','Rainforest sound bath',[0,3],'16:30',75,'$35','All levels'],
+ ['cs','Morning meditation',[2,5],'07:30',40,'By donation','All levels'],
+ ['ty','Yin and restore',[1,3,6],'18:00',60,'$20','Beginner friendly'],
+ ['mh','Hatha for all ages',[2],'09:30',75,'$15','All levels'],
+ ['mh','Gentle hatha',[5],'09:30',60,'$15','Beginner friendly'],
+ ['dr','Weekend retreat (Fri to Sun)',[5],'15:00',0,'From $690','All levels'],
+ ['kt','Walk-in massage times',[1,2,3,4,5,6],'13:00',240,'From $90','All levels'],
+ ['lb','Sunset breathwork and plunge',[0,4],'17:30',60,'$30','Experienced'],
+ ['cc','Spa afternoon special',[0,6],'14:00',120,'From $160','All levels'],
+ ['tc','Tai chi in the park',[0,3,5],'07:00',45,'Gold coin','All levels']
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const today=new Date();today.setHours(0,0,0,0);
+const days=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+let st={day:0,style:'All',town:'',tod:'',lvl:''};
+const styles=['All','Yoga','Pilates','Meditation','Breathwork','Massage','Spa','Retreat','Tai chi'];
+const towns=['','Port Douglas','Craiglie','Mossman','Wonga Beach','Daintree'];
+const fmt=t=>{let[h,m]=t.split(':').map(Number);const ap=h<12?'am':'pm';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+ap};
+const freshTxt=n=>n<=1?'Confirmed today':n<30?'Confirmed '+n+' days ago':'May have changed. Check with the practitioner';
+const dur=m=>m===0?'Multi-day':m>=120?(m/60)+' hrs':m+' min';
+
+$('days').innerHTML=days.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===0}"><b>${i===0?'Today':i===1?'Tomorrow':DN[d.getDay()]}</b>${d.getDate()} ${MN[d.getMonth()]}</button>`).join('');
+$('styles').innerHTML=styles.map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="${s==='All'}">${s}</button>`).join('');
+$('town').innerHTML=towns.map(t=>`<option value="${t}">${t||'All towns'}</option>`).join('');
+
+function sessionsFor(d){
+  const dow=d.getDay();
+  return R.filter(r=>r[2].includes(dow)).map(r=>({p:byId[r[0]],title:r[1],time:r[3],len:r[4],price:r[5],lvl:r[6]}))
+   .sort((a,b)=>a.time.localeCompare(b.time)||(b.p.feat-a.p.feat));
+}
+function tod(t){const h=+t.slice(0,2);return h<11?'am':h<16?'mid':'pm'}
+function renderSlots(){
+  let s=sessionsFor(days[st.day]);
+  s=s.filter(x=>(st.style==='All'||x.p.cat===st.style)&&(!st.town||x.p.town===st.town)&&(!st.tod||tod(x.time)===st.tod)&&(!st.lvl||x.lvl===st.lvl));
+  if(st.day===0){const now=new Date();const nm=now.getHours()*60+now.getMinutes();s=s.filter(x=>{const[h,m]=x.time.split(':').map(Number);return h*60+m+(x.len||60)>nm})}
+  $('count').textContent=s.length+(s.length===1?' session':' sessions')+(st.day===0?' still to come today':' on '+DN[days[st.day].getDay()]+' '+days[st.day].getDate()+' '+MN[days[st.day].getMonth()]);
+  $('slots').innerHTML=s.length?s.map(x=>`<article class="slot">
+    <div class="time">${fmt(x.time)}<small>${dur(x.len)}</small></div>
+    <div><h3><button class="linkbtn" data-p="${x.p.id}">${esc(x.title)}</button></h3>
+      <div class="meta"><span>${esc(x.p.name)}</span><span>${esc(x.p.place)}, ${esc(x.p.town)}</span></div>
+      <div style="margin-top:6px"><span class="tag${x.p.feat?' feat':''}">${x.p.feat?'Featured':esc(x.p.cat)}</span><span class="tag">${esc(x.lvl)}</span><span class="tag">${esc(x.price)}</span></div></div>
+    <div class="act" style="display:grid;gap:6px;justify-items:end"><a class="btn" href="#book" data-book="${x.p.id}">Book</a><span class="fresh ${x.p.fresh<30?'ok':'old'}">${freshTxt(x.p.fresh)}</span></div>
+  </article>`).join(''):`<div class="empty">Nothing matches on this day. Try another day or clear a filter.</div>`;
+}
+function renderDir(){
+  const q=$('q').value.trim().toLowerCase(),c=$('dcat').value;
+  const list=P.filter(p=>(!c||p.cat===c)&&(!q||(p.name+' '+p.cat+' '+p.town).toLowerCase().includes(q))).sort((a,b)=>(b.feat-a.feat)||a.name.localeCompare(b.name));
+  $('dir').innerHTML=list.length?list.map(p=>`<article class="card">
+    <div style="display:flex;gap:12px;align-items:center"><div class="avatar">${esc(p.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>
+    <div><h3><button class="linkbtn" data-p="${p.id}">${esc(p.name)}</button></h3><div class="meta">${esc(p.cat)} · ${esc(p.town)}</div></div></div>
+    <p style="margin:0;font-size:15px">${esc(p.about)}</p>
+    <div>${p.feat?'<span class="tag feat">Featured</span>':''}<span class="fresh ${p.fresh<30?'ok':'old'}">${freshTxt(p.fresh)}</span></div>
+  </article>`).join(''):`<div class="empty">No matches. Try another word.</div>`;
+}
+$('dcat').innerHTML='<option value="">All categories</option>'+[...new Set(P.map(p=>p.cat))].sort().map(c=>`<option>${c}</option>`).join('');
+
+function openDetail(id){
+  const p=byId[id];const rows=R.filter(r=>r[0]===id);
+  const dlg=$('detail');
+  dlg.innerHTML=`<div class="dhead"><div class="avatar">${esc(p.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>
+   <div><h2 id="dname" style="font-size:24px">${esc(p.name)}</h2><div class="meta">${esc(p.cat)} · ${esc(p.place)}, ${esc(p.town)}</div></div>
+   <button class="close" type="button" aria-label="Close" id="xclose">×</button></div>
+   <div class="dbody"><p style="margin:0">${esc(p.about)}</p>
+   <div><h3 style="margin-bottom:8px">Weekly timetable</h3>
+   ${rows.map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(r[1])}</b><br><span class="note">${r[2].map(d=>DN[d]).join(', ')}</span></span><span style="text-align:right">${fmt(r[3])}<br><span class="note">${esc(r[5])}</span></span></div>`).join('')}</div>
+   <div class="fresh ${p.fresh<30?'ok':'old'}">${freshTxt(p.fresh)} · Timetable source: ${esc(p.sys)}</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="#book" data-book="${p.id}">Book with ${esc(p.name.split(' ')[0])}</a><button class="btn ghost" type="button" id="report">Report a change</button></div>
+   <div class="ok-msg" id="bookmsg" hidden>On the live site this opens the practitioner's own booking page. No commission is taken.</div>
+   <div class="ok-msg" id="repmsg" hidden>Thanks. On the live site this alerts the practitioner and Jayne.</div></div>`;
+  dlg.showModal();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.d){st.day=+t.dataset.d;document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',b===t));renderSlots()}
+  else if(t.dataset.s){st.style=t.dataset.s;document.querySelectorAll('#styles .chip').forEach(b=>b.setAttribute('aria-pressed',b===t));renderSlots()}
+  else if(t.dataset.p){openDetail(t.dataset.p)}
+  else if(t.dataset.book){e.preventDefault();if(!$('detail').open)openDetail(t.dataset.book);const m=$('bookmsg');if(m)m.hidden=false}
+  else if(t.id==='xclose'){$('detail').close()}
+  else if(t.id==='report'){$('repmsg').hidden=false}
+});
+$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
+$('town').addEventListener('change',e=>{st.town=e.target.value;renderSlots()});
+$('tod').addEventListener('change',e=>{st.tod=e.target.value;renderSlots()});
+$('lvl').addEventListener('change',e=>{st.lvl=e.target.value;renderSlots()});
+$('q').addEventListener('input',renderDir);$('dcat').addEventListener('change',renderDir);
+$('join').addEventListener('submit',e=>{e.preventDefault();$('joined').hidden=false});
+
+// mini guest feed: tomorrow, Port Douglas area
+$('mini').innerHTML=sessionsFor(days[1]).filter(x=>['Port Douglas','Craiglie'].includes(x.p.town)).slice(0,6).map(x=>`<li><b>${fmt(x.time)}</b> ${esc(x.title)}<br><span class="note">${esc(x.p.name)} · ${esc(x.price)}</span></li>`).join('');
+// decorative QR
+{let s='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#10201f"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#10201f"/>`;
+ for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(rnd()>.5)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#10201f"/>`}
+ $('qrsvg').innerHTML='<rect width="21" height="21" fill="#fff"/>'+s+fin(0,0)+fin(14,0)+fin(0,14);}
+
+const views=['whats-on','directory','list-your-business','for-stays'];
+function route(){
+  const h=location.hash.slice(1);const v=views.includes(h)?h:'whats-on';
+  views.forEach(n=>{$('v-'+n).hidden=n!==v});
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)||a.setAttribute('aria-current','page'));
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(views.includes(h))window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+renderSlots();renderDir();route();
+}
+</script>
+</body>
+</html>
